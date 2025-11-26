@@ -1,0 +1,6 @@
+const DB_NAME="QuizDB";const STORE="questions";const DB_VERSION=1;
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=(e)=>{const db=e.target.result;if(!db.objectStoreNames.contains(STORE)){const os=db.createObjectStore(STORE,{keyPath:"id"});os.createIndex("category","category",{unique:false});}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+async function countDB(){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly");const store=tx.objectStore(STORE);const req=store.count();req.onsuccess=()=>resolve(req.result||0);req.onerror=()=>reject(req.error)})}
+async function getAllDB(){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly");const store=tx.objectStore(STORE);const req=store.getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)})}
+async function putManyDB(items){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");const store=tx.objectStore(STORE);items.forEach(it=>store.put(it));tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)})}
+window.QuizDB={openDB,countDB,getAllDB,putManyDB};

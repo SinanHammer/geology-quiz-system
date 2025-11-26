@@ -1,0 +1,61 @@
+:root{--c-bg:#0b1220;--c-fg:#e5e7eb;--c-accent:#22c55e;--c-accent-2:#06b6d4;--c-muted:#94a3b8;--c-card:#0f172a;--c-border:#1f2937;--c-danger:#ef4444;--c-success:#10b981;--bg-grad-1:#10203a;--bg-grad-2:#0b1220;--bg-grad-3:#08121e;--card-grad-1:#0e1728;--card-grad-2:#0b1423;--hover-bg:#0f2038;--toast-bg:#0f1a2c;--modal-bg:#0f172a;--nav-bg:#0a1220;--option-selected-bg:#0f2038}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 20% -10%,var(--bg-grad-1) 0,var(--bg-grad-2) 60%,var(--bg-grad-3) 100%);color:var(--c-fg);font-family:system-ui,-apple-system,Segoe UI,Roboto;transition:background .25s ease,color .25s ease}
+.app-header,main,footer{line-height:1.6}
+.app-header{padding:16px;border-bottom:1px solid var(--c-border);background:linear-gradient(90deg,var(--c-bg) 0,var(--c-bg) 50%,var(--c-bg) 100%);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;justify-content:space-between}
+.app-header h1{margin:0;font-size:22px}
+.status{color:var(--c-muted);font-size:12px}
+.progress{margin-top:8px}
+.progress-text{font-size:12px;color:var(--c-muted);margin-bottom:6px}
+.progress-bar{height:8px;background:var(--c-card);border:1px solid var(--c-border);border-radius:999px;overflow:hidden}
+.progress-inner{height:100%;background:linear-gradient(90deg,var(--c-accent),var(--c-accent-2))}
+.controls{display:grid;gap:12px}
+.control-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select[multiple]{min-width:240px;min-height:80px;background:var(--c-card);color:var(--c-fg);border:1px solid var(--c-border);padding:6px}
+input[type="number"],input[type="file"]{background:var(--c-card);color:var(--c-fg);border:1px solid var(--c-border);padding:6px}
+button{background:var(--c-border);color:var(--c-fg);border:1px solid var(--c-border);padding:8px 12px;border-radius:8px;cursor:pointer;transition:all .2s ease}
+button.primary{background:linear-gradient(90deg,var(--c-accent),var(--c-accent-2));border:0;color:#061015}
+button:disabled{opacity:.6;cursor:not-allowed}
+.hidden{display:none}
+main{padding:16px}
+.container{max-width:980px;margin:0 auto}
+.container#quiz-section{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}
+.question-card{background:linear-gradient(180deg,var(--card-grad-1),var(--card-grad-2));border:1px solid var(--c-border);border-radius:14px;padding:16px;margin-bottom:0;box-shadow:0 10px 30px rgba(0,0,0,.25);flex:0 0 100%;scroll-snap-align:start;content-visibility:auto;contain-intrinsic-size:600px}
+.question-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:18px}
+.question-meta{color:var(--c-muted);font-size:12px}
+.options{display:grid;gap:12px;margin-top:12px}
+.option{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid transparent;border-radius:8px;transition:all .15s ease}
+label.option{padding:12px;border-radius:10px}
+label.option:focus-visible{outline:2px solid var(--c-accent-2);outline-offset:2px}
+input[type="radio"],input[type="checkbox"]{margin-top:3px}
+.option.correct{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
+.option.wrong{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
+.option.selected{background:var(--option-selected-bg);border-color:#18314f}
+.explanation{margin-top:10px;padding:12px;border-left:3px solid var(--c-accent);background:var(--c-card);border-radius:8px}
+.explanation.info{background:var(--c-card);border:1px solid var(--c-border)}
+.actions{display:flex;gap:8px;margin-top:0;position:sticky;top:0;background:var(--nav-bg);border-bottom:1px solid var(--c-border);padding:8px;z-index:9;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.actions-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.result{margin-top:16px;background:var(--c-card);border:1px solid var(--c-border);padding:12px;border-radius:10px}
+.app-footer{padding:12px;border-top:1px solid var(--c-border);text-align:center;color:var(--c-muted)}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px}
+.badge.success{background:rgba(16,185,129,.15);color:var(--c-success);border:1px solid rgba(16,185,129,.35)}
+.badge.danger{background:rgba(239,68,68,.15);color:var(--c-danger);border:1px solid rgba(239,68,68,.35)}
+.badge.tag{background:#10243e;color:#7dd3fc;border:1px solid #1e3a5f}
+.badge.level{background:#1f2937;color:#fde68a;border:1px solid #374151}
+label.option:hover{background:var(--hover-bg);border-radius:8px;padding:4px}
+.toast-container{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:1000}
+.toast{min-width:220px;background:var(--toast-bg);border:1px solid var(--c-border);color:var(--c-fg);padding:10px 12px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.toast.success{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.12)}
+.toast.error{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.12)}
+.toast.info{border-color:#1e3a5f;background:#0d1c2e}
+/* 删除模态覆盖层样式 */
+.nav{position:sticky;bottom:0;background:var(--nav-bg);border-top:1px solid var(--c-border);padding:8px;display:flex;gap:6px;overflow-x:auto}
+.nav .nav-item{min-width:36px;height:32px;border:1px solid var(--c-border);background:#0f182a;color:#cbd5e1;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s ease}
+.nav .nav-item.active{border-color:var(--c-accent);color:#061015;background:linear-gradient(90deg,var(--c-accent),var(--c-accent-2))}
+.question-card.active{border-color:var(--c-accent);box-shadow:0 0 0 2px var(--c-accent) inset,0 10px 30px rgba(0,0,0,.35)}
+.question-card.wrong{border-color:rgba(239,68,68,.35)}
+.theme-switch{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px}
+.theme-switch select{min-width:120px;background:var(--c-card);color:var(--c-fg);border:1px solid var(--c-border);padding:6px;border-radius:8px}
+
+[data-theme="light"]{--c-bg:#f6f8fb;--c-fg:#0f172a;--c-accent:#2563eb;--c-accent-2:#10b981;--c-muted:#64748b;--c-card:#ffffff;--c-border:#e5e7eb;--bg-grad-1:#f8fafc;--bg-grad-2:#f3f4f6;--bg-grad-3:#eef2ff;--card-grad-1:#ffffff;--card-grad-2:#f9fafb;--hover-bg:#f1f5f9;--toast-bg:#ffffff;--modal-bg:#ffffff;--nav-bg:#ffffff;--option-selected-bg:#eaf2ff}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>题目测验</title>
+  <script>(function(){var t=localStorage.getItem('theme');if(!t){try{t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}catch(e){t='dark';}}document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="stylesheet" href="styles.css" />
+  </head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>题目测验</h1>
+      <div id="status-bar" class="status">状态：已内置题库</div>
+    </div>
+    <div id="progress" class="progress">
+      <div class="progress-text" id="progress-text">进度：0/0</div>
+      <div class="progress-bar"><div class="progress-inner" id="progress-inner" style="width:0%"></div></div>
+    </div>
+    
+    <div class="controls">
+      <div class="control-group">
+        <label>章节筛选：</label>
+        <select id="category-select" multiple></select>
+      </div>
+      <div class="control-group">
+        <label>题型筛选：</label>
+        <label><input type="checkbox" data-type="single" checked /> 单选</label>
+        <label><input type="checkbox" data-type="multiple" checked /> 多选</label>
+        <label><input type="checkbox" data-type="true_false" checked /> 判断</label>
+        <label><input type="checkbox" data-type="fill_blank" checked /> 填空</label>
+        <label><input type="checkbox" data-type="short_answer" checked /> 简答</label>
+      </div>
+      <div class="control-group">
+        <label>抽题数量：</label>
+        <input type="number" id="count-input" min="1" value="20" />
+        <label><input type="checkbox" id="shuffle-checkbox" checked /> 打乱顺序</label>
+        <button id="btn-generate" class="primary">生成试卷</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="actions" class="actions">
+      <div class="theme-switch">
+        <label for="theme-select">主题：</label>
+        <select id="theme-select">
+          <option value="dark">暗色</option>
+          <option value="light">亮色</option>
+        </select>
+      </div>
+      <div class="actions-buttons">
+        <button id="btn-submit">提交并判分</button>
+        <button id="btn-toggle-explanations">显示/隐藏解析</button>
+        <button id="btn-restart">重新开始</button>
+        <button id="btn-export">导出成绩CSV</button>
+        <button id="btn-wrong-only" class="primary">只测错题</button>
+      </div>
+    </section>
+    <section id="quiz-section" class="hidden container"></section>
+
+    <nav id="question-nav" class="hidden nav"></nav>
+    <div id="toast-container" class="toast-container"></div>
+
+    
+
+    <section id="result" class="hidden result"></section>
+  </main>
+
+  <footer class="app-footer">
+    <small>直接使用题目.md现有内容生成测试</small>
+  </footer>
+  <script src="db.js"></script>
+  <script src="questionsData.js"></script>
+  <script src="quiz.js"></script>
+  <script>window.addEventListener('error',function(e){var sb=document.getElementById('status-bar');if(sb){sb.textContent='错误：'+(e.message||'');}});window.addEventListener('unhandledrejection',function(e){var sb=document.getElementById('status-bar');var msg=(e&&e.reason&&e.reason.message)||'';if(sb){sb.textContent='错误：'+msg;}});</script>
+</body>
+</html>
