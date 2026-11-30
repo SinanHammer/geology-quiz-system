@@ -70,6 +70,13 @@ jspm_packages/
 # IDE files
 .vscode/
 .idea/
+
+# Deployment and local assistant metadata
+.vercel/
+.trae/
+
+# Source document retained locally; the web app uses questionsData.js
+题目.docx
 *.swp
 *.swo
 *~
